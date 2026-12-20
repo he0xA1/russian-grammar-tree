@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Russian grammar tree</title>
+<meta name="claude:search" content="A zoomable birch tree of Russian grammar for learners. Cases (padezhi), nouns, adjectives, pronouns, numbers, verbs, aspect, motion verbs, prepositions, sentences, sounds and spelling sit on branches, each with examples, stress marks, ending tables, and exceptions with reasons (irregular verbs, stem changes). Pick a topic and the topics it connects to grow out of it as repeated leaves with reasons. Find the path between two topics, take a sentence apart, or use the typing test and exam on every topic. Also called a mind map or concept map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Yeseva+One&display=swap">
+<style>
+/* Hallmark · macrostructure: Workbench (map + notes) · tone: botanical, instructive · theme: custom, autumn birch · anchor hue: rowan red */
+:root{color-scheme:light dark;
+--sky:light-dark(#e3efcf,#0e1c15);--paper:light-dark(#fffefa,#14261c);--ink:light-dark(#17241b,#eef3e6);--soft:light-dark(#4a5a4e,#b4c2b2);--rule:light-dark(#c9d6b8,#2d4536);
+--gold:#f2b134;--green:#1f6b3a;--white:#fffefa;--clay:#e5b48d;--dark:#17241b;
+--crownl:light-dark(#f6de94,#3a320f);--crownr:light-dark(#b6d69b,#183a24);
+--bark:light-dark(#fffefa,#dfe2d6);--mark:#25221d;--limb:light-dark(#5b5648,#a9a994);--soil:light-dark(#5a3e2b,#21160f);--rowan:light-dark(#b8141b,#ff8378);--thread:light-dark(#c4161c,#ff6a5e);
+--body:"PT Sans",system-ui,sans-serif;--disp:"Yeseva One","PT Serif",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:clip}
+body{display:grid;grid:auto minmax(0,1fr)/minmax(0,1fr) 400px;background:var(--sky);color:var(--ink);font:17px/1.5 var(--body)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--rowan);outline-offset:2px}
+header{grid-column:1/-1;display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--rule)}
+h1{font:400 26px/1.1 var(--disp);margin:0;flex:1 1 auto}h1 button{all:unset;cursor:pointer}h1 button:focus-visible{outline:3px solid var(--rowan)}
+header input{flex:0 1 368px}
+input,select{height:44px;width:100%;border:1px solid var(--soft);border-radius:8px;background:var(--paper);padding:0 12px;font-size:16px}
+#stage{grid-area:2/1;position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}#stage:active{cursor:grabbing}
+#tree{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#tree svg{position:absolute;overflow:visible;width:1px;height:1px;pointer-events:none}
+.node{position:absolute;border:0;padding:7px 16px;text-align:start;white-space:nowrap;line-height:1.2;background:var(--c);color:var(--t);--s:1;transition:background-color .2s}
+.node b{display:block;font-weight:700;font-size:18px}.node span{font-size:14px}
+.l{transform:translate(-100%,-50%) scale(var(--s));transform-origin:100% 50%;border-radius:22px 5px}
+.r{transform:translate(0,-50%) scale(var(--s));border-radius:5px 22px}
+.limb{padding:10px 22px;z-index:2}.limb b{font:400 25px/1.15 var(--disp)}.limb span{font-size:15px}
+.root{transform:translate(-50%,-50%) scale(var(--s));border-radius:8px;z-index:2;text-align:center}
+.gold{--c:var(--gold);--t:var(--dark)}.green{--c:var(--green);--t:#fff}.white{--c:var(--white);--t:var(--dark)}.clay{--c:var(--clay);--t:var(--dark)}
+.node:hover{box-shadow:0 0 0 3px var(--thread)}
+.far .node:not(.limb,.root,.lit) :is(b,span){opacity:0}
+.far :is(.limb,.root){--s:var(--big)}.far .lit:not(.limb,.root){--s:var(--mid);z-index:3;padding-block:3px;margin-top:var(--dy,0)}.far.narrow .l.lit:not(.limb){transform:translate(0,-50%) scale(var(--s));transform-origin:0 50%}.far.narrow .r.lit:not(.limb){transform:translate(-100%,-50%) scale(var(--s));transform-origin:100% 50%}.far .node:not(.limb,.root) span{display:none}.far :is(.limb,.root) span{font-size:21px}.far.narrow .node span{display:none}.far .node:not(.limb,.root,.lit){height:38px}
+.dim .node:not(.lit){background:color-mix(in srgb,var(--c) 32%,var(--sky));color:color-mix(in srgb,var(--ink) 55%,var(--sky))}.dim #wood{opacity:.5}
+.copy{width:320px;white-space:normal;background:var(--paper)!important;color:var(--ink)!important;border:3px solid var(--c);padding:7px 14px}.copy i{display:block;font-style:normal;font-size:14px;margin-top:2px;color:var(--soft)}.copy span{margin-left:0}.white.copy{border-color:var(--soft)}
+.far .copy i{display:none}.far .copy{width:auto;white-space:nowrap}
+.node.main{z-index:4!important;box-shadow:0 0 0 4px var(--thread)}
+.tools{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:5}
+.tools button,.btn{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--soft);border-radius:8px;background:var(--paper);color:var(--ink)}
+.tools button:hover,.btn:hover,.go:hover{background:var(--crownr)}
+#panel{grid-area:2/2;background:var(--paper);border-left:1px solid var(--rule);overflow:auto;overscroll-behavior:contain;padding:20px 20px 40px}
+h2{font:400 30px/1.1 var(--disp);margin:0 0 2px;overflow-wrap:anywhere;text-wrap:balance}h3{font-size:17px;margin:26px 0 8px}p{margin:8px 0}
+.sub{color:var(--soft);margin:0 0 12px}.ex{margin:0;padding:10px 0;border-top:1px solid var(--rule)}.ex dt{font-size:19px;line-height:1.4}.ex dd{margin:0;color:var(--soft)}
+.ex b,.say b,td b{color:var(--rowan);font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:6px 8px 6px 0;border-bottom:1px solid var(--rule)}th{font-weight:400;color:var(--soft);font-size:14px}
+.go{display:block;width:100%;min-height:44px;text-align:start;border:0;border-top:1px solid var(--rule);background:none;padding:9px 8px 9px 24px;position:relative}
+.go::before{content:"";position:absolute;left:6px;top:16px;width:10px;height:10px;border-radius:6px 1px;background:var(--c);box-shadow:0 0 0 1px var(--soft)}
+.go strong{font-weight:700}.go small{display:block;font-size:14px;color:var(--soft)}
+.say{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.say button{min-height:44px;font-size:19px;border:0;border-bottom:3px solid var(--rule);background:none;padding:4px 6px}.say button:hover,.say [aria-pressed=true]{border-color:var(--thread)}
+.tests{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tests .btn{flex:1 1 130px}.main-btn{background:var(--rowan);color:light-dark(#fff,#17241b);border-color:transparent;font-weight:700}.main-btn:hover{background:var(--ink);color:var(--paper)}
+.passed:not(.copy) b::after{content:"✓";margin-inline-start:8px}.far .passed:not(.limb,.root,.lit){box-shadow:0 0 0 5px var(--ink)}
+.bar{height:8px;border-radius:4px;background:var(--rule);margin:10px 0 18px}.bar i{display:block;height:100%;border-radius:4px;background:var(--rowan)}
+.ask{font-size:24px;line-height:1.4;margin:6px 0;overflow-wrap:break-word}.ask .ok{color:light-dark(#1f6b3a,#8fd6a4)}.ask .no{color:var(--rowan);text-decoration:underline;text-underline-offset:5px}.gap{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--rowan)}
+#a{font-size:20px;height:52px;margin:10px 0}.note{min-height:26px}.keys{margin-top:16px}.keys summary{cursor:pointer;padding:10px 0}.keys div{display:flex;gap:3px;margin-bottom:4px}.keys button{flex:1 1 0;height:44px;padding:0;border:1px solid var(--soft);border-radius:6px;background:var(--paper);font-size:18px}.keys button:hover{background:var(--crownr)}.keys .wide{flex-grow:4}
+.mark{padding:10px 0;border-top:1px solid var(--rule)}.mark s{color:var(--soft)}
+.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+@media(max-width:860px){body{grid:auto minmax(0,1fr) minmax(0,42%)/minmax(0,1fr)}#panel{grid-area:3/1;border-left:0;border-top:1px solid var(--rule);padding-top:14px}h1{font-size:22px}header input{flex:1 1 200px}.tools button{padding:0 11px}}
+@media(max-width:860px){.quiz{grid:auto 0 minmax(0,1fr)/minmax(0,1fr)}.quiz #stage{display:none}}
+@media(prefers-reduced-motion:reduce){.node{transition:none}}
+</style></head><body>
+<header><h1><button type="button" id="home">Russian grammar tree</button></h1>
+<input id="q" name="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search topics and examples" placeholder="Search: genitive, падеж, книгу…"></header>
+<aside id="panel" aria-label="Notes"></aside>
+<main id="stage" tabindex="0" aria-label="Grammar tree. Arrow keys move, plus and minus zoom, 0 shows the whole tree.">
+<div id="tree" translate="no"><svg aria-hidden="true"><g id="wood"></g><g id="grafts"></g></svg></div>
+<div class="tools"><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="fit">Whole tree</button></div>
+</main>
+<script src="data.js"></script>
+<script src="exams.js"></script>
+<script src="tricky.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),stage=$('stage'),tree=$('tree'),panel=$('panel');
+const ru=s=>s.replace(/'/g,'\u0301').replace(/\[/g,'<b>').replace(/\]/g,'</b>').replace(/\.\.\./g,'…');
+const why=s=>s.replace(/([а-яё])'/gi,'$1\u0301'); // English text with Russian words inside
+const plain=s=>s.toLowerCase().replace(/['\u0301\[\]]/g,'').replace(/ё/g,'е');
+const FAMILY={verbs:'green',aspect:'green',motion:'green',prepositions:'white',sentence:'white',sounds:'clay',spelling:'clay'};
+const LEFT=['numbers','pronouns','cases','adjectives','nouns'],RIGHT=['sentence','prepositions','motion','aspect','verbs'];
+const N={};
+for(const [id,parent,r,en,text,ex,table] of TOPICS)N[id]={id,parent,ru:r,en,text,ex,table,kids:[],links:[]};
+for(const n of Object.values(N))if(n.parent)N[n.parent].kids.push(n);
+for(const [a,b,w] of LINKS){N[a].links.push([b,w]);N[b].links.push([a,w])}
+const limbOf=n=>!n.parent||n.parent==='grammar'?n:limbOf(N[n.parent]);
+const list=Object.values(N);
+for(const n of list)n.fam=FAMILY[limbOf(n).id]||'gold';
+
+/* Connections repeat as sub-branches. `open` maps a leaf's key to the topics repeated under it: [[id, why], ...].
+   An original's key is its id; a repeat's key is the trail that leads to it, such as "genitive>num-five". */
+let open=new Map,V=new Map; // V: key -> visible leaf {key,id,n,copy,why,kids,x,y,side,el}
+const near=id=>[...N[id].links,...[N[id].parent,...N[id].kids.map(k=>k.id)].filter(i=>i&&i!=='grammar').map(i=>{const [c,p]=N[id].parent===i?[N[id],N[i]]:[N[i],N[id]];return [i,`${c.en} is part of ${p.en}.`]})];
+/* shortest chain of reasons between two topics, never through the trunk */
+function route(a,b){const from={[a]:null},q=[a];
+  while(q.length){const c=q.shift();if(c===b)break;for(const [i,w] of near(c))if(!(i in from)){from[i]=[c,w];q.push(i)}}
+  const out=[];for(let c=b;from[c];c=from[c][0])out.unshift([from[c][0],c,from[c][1]]);return out}
+
+/* layout: each side is a stack of limbs, one cell per outermost leaf */
+const GROUND=0;
+function grow(id,key=id,why=''){
+  const v={key,id,n:N[id],copy:key!==id,why,kids:[]};V.set(key,v);
+  if(!v.copy&&!(N[id].parent==='cases'&&open.has('cases')))v.kids=N[id].kids.map(k=>grow(k.id)); // an open Cases branch folds its outer leaves to fit
+  for(const [i,w] of open.get(key)||[])v.kids.push(grow(i,key+'>'+i,w));
+  return v;
+}
+const tall=v=>v.kids.length?d3.sum(v.kids,tall):v.copy?100:62;
+function place(v,y,x,side){
+  v.side=side;v.x=side*x;v.y=y+tall(v)/2;
+  let c=y;for(const k of v.kids){place(k,c,x+(k.copy?380:v.n.parent!=='grammar'?340:v.id==='cases'?600:800),side);c+=tall(k)}
+}
+const limbPath=(x0,y0,x1,y1,a,b)=>{const m=(x0+x1)/2;return `M${x0} ${y0-a}C${m} ${y0-a} ${m} ${y1-b} ${x1} ${y1-b}L${x1} ${y1+b}C${m} ${y1+b} ${m} ${y0+a} ${x0} ${y0+a}Z`};
+function render(){
+  V=new Map;const left=LEFT.map(i=>grow(i)),right=RIGHT.map(i=>grow(i)),roots=[grow('sounds'),grow('spelling')];
+  const total=vs=>d3.sum(vs,v=>tall(v)+46),height=Math.max(total(left),total(right)),TOP=GROUND-height-170;
+  for(const [vs,side] of [[left,-1],[right,1]]){
+    const gap=(height-total(vs))/vs.length;let y=TOP;
+    for(const v of vs){const h=tall(v),t=(y+h/2-TOP)/height;place(v,y+gap/2,330+150*Math.sin(Math.PI*Math.min(1,t)),side);y+=h+46+gap}
+  }
+  roots.forEach((v,i)=>place(v,GROUND+200,330,i?1:-1));
+  V.set('grammar',{key:'grammar',id:'grammar',n:N.grammar,why:'',kids:[],x:0,y:GROUND-40,side:0});
+
+  /* wood */
+  let wood='',grafts='';
+  const blob=(x,y,rx,ry,c)=>wood+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="var(${c})"/>`;
+  const midY=TOP+height/2;
+  for(const [s,c] of [[-1,'--crownl'],[1,'--crownr']]){blob(s*760,midY+height*.23,820,height*.27,c);blob(s*900,midY-height*.02,920,height*.28,c);blob(s*640,midY-height*.28,760,height*.25,c)}
+  wood+=`<path d="M-9000 ${GROUND+60}Q0 ${GROUND-60} 9000 ${GROUND+60}V9000H-9000Z" fill="var(--soil)"/>`;
+  for(const v of [...left,...right,...roots]){const under=v.n.fam==='clay';
+    wood+=`<path d="${limbPath(0,under?GROUND+20:Math.min(v.y+170,GROUND-120),v.x+v.side*20,v.y,22,9)}" fill="${under?'var(--clay)':'var(--limb)'}"/>`}
+  for(const p of V.values())for(const v of p.kids){
+    if(v.copy)grafts+=`<path d="${limbPath(p.x+p.side*40,p.y,v.x+v.side*20,v.y,4,2)}" fill="var(--thread)"/>`;
+    else wood+=`<path d="${limbPath(p.x+p.side*(p.n.parent==='grammar'?120:40),p.y,v.x+v.side*20,v.y,6,2.5)}" fill="${v.n.fam==='clay'?'var(--clay)':'var(--limb)'}"/>`}
+  const tw=y=>14+46*(y-TOP)/(GROUND-TOP); // trunk half-width
+  wood+=`<path d="M0 ${TOP-90}C${tw(TOP)} ${TOP} ${tw(midY)} ${midY} ${tw(GROUND)} ${GROUND-60}Q80 ${GROUND+20} 170 ${GROUND+70}Q0 ${GROUND+30} -170 ${GROUND+70}Q-80 ${GROUND+20} ${-tw(GROUND)} ${GROUND-60}C${-tw(midY)} ${midY} ${-tw(TOP)} ${TOP} 0 ${TOP-90}Z" fill="var(--bark)"/>`;
+  for(let i=0,y=TOP+60;y<GROUND-100;i++,y+=38+i*17%41){const w=tw(y)*.82,s=i%2?1:-1,l=w*(.5+i*7%10/14),h=3+i%4*2;wood+=`<path d="M${s*w} ${y-h}Q${s*(w-l*.6)} ${y-h} ${s*(w-l)} ${y}Q${s*(w-l*.6)} ${y+h} ${s*w} ${y+h}Z" fill="var(--mark)"/>`}
+  $('wood').innerHTML=wood;$('grafts').innerHTML=grafts;
+
+  /* leaves */
+  const held=document.activeElement?.dataset?.key;
+  tree.querySelectorAll('.node').forEach(e=>e.remove());
+  tree.insertAdjacentHTML('beforeend',[...V.values()].map(v=>`<button type="button" class="node ${v.n.fam} ${v.side<0?'l':v.side?'r':'root'} ${v.n.parent==='grammar'&&!v.copy||!v.n.parent?'limb':''} ${v.copy?'copy':''} ${best[v.id]>=PASS?'passed':''}" data-key="${v.key}" data-id="${v.id}" title="${v.n.en}" ${open.has(v.key)?'aria-expanded="true"':''} style="left:${v.x}px;top:${v.y}px"><b lang="ru">${ru(v.n.ru)}</b><span>${v.n.en}</span>${v.why&&`<i>${why(v.why)}</i>`}</button>`).join(''));
+  tree.querySelectorAll('.node').forEach(e=>V.get(e.dataset.key).el=e);
+  if(held)V.get(held)?.el.focus({preventScroll:true});
+}
+
+/* zoom */
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const sel=d3.select(stage),zoom=d3.zoom().scaleExtent([.06,2.2]).translateExtent([[-6000,-9000],[6000,3000]])
+ .filter(e=>!e.target.closest('.tools')&&!e.button&&(!e.ctrlKey||e.type==='wheel'))
+ .on('zoom',({transform:t})=>{tree.style.transform=`translate(${t.x}px,${t.y}px) scale(${t.k})`;
+  const small=stage.clientWidth<500;tree.classList.toggle('far',t.k<.5);tree.classList.toggle('narrow',small);
+  tree.style.setProperty('--big',Math.max(1,(small?.5:.6)/t.k));tree.style.setProperty('--mid',Math.max(1,(small?.64:.74)/t.k))});
+sel.call(zoom).on('dblclick.zoom',null);
+const fly=(k,x,y)=>sel.transition().duration(calm.matches?0:650).call(zoom.transform,d3.zoomIdentity.translate(stage.clientWidth/2,(stage.clientHeight-60)/2).scale(k).translate(-x,-y));
+const originals=()=>[...V.values()].filter(v=>!v.copy);
+/* fit many leaves; at far zoom their labels keep a fixed screen size, so neighbours are pushed apart */
+function frame(b,all=false){
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h||!b.length)return;
+  const pad=all?50:w<500?24:200,[x0,x1]=d3.extent(b,v=>v.x),y0=d3.min(b,v=>v.y)-70,y1=d3.max(b,v=>v.y)+70;
+  const k=Math.max(.06,Math.min(w<500?.49:1.1,(w-2*pad)/(x1-x0+1),(h-70)/(y1-y0)));
+  if(!all)for(const s of [-1,1]){let last=-1e9;for(const v of b.filter(v=>v.side===s&&v.n.parent!=='grammar').sort((a,c)=>a.y-c.y)){const y=Math.max(v.y,last+(w<500?22:27)/k);v.el.style.setProperty('--dy',y-v.y+'px');last=y}}
+  fly(k,(x0+x1)/2,(y0+y1)/2);
+}
+/* one open leaf with everything growing from it, always at a readable size */
+function frameLeaf(key){
+  const v=V.get(key),w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  if(!v.side)return whole();
+  const out=v.side*d3.max([v,...v.kids],c=>Math.abs(c.x)+(c.copy?320:260)),ys=d3.extent([v,...v.kids],c=>c.y),tallest=ys[1]-ys[0]+130;
+  const fit=Math.min(1.1,(w-30)/(Math.abs(out-v.x)+30),(h-70)/tallest),k=Math.max(.52,fit);
+  fly(k,(v.x+out)/2,fit<k?v.y:(ys[0]+ys[1])/2);
+}
+const whole=()=>frame(originals(),true);
+
+let refit=whole;
+/* redraw with new repeats while keeping `anchor` still on screen, then light and frame */
+function redraw(next,anchor){
+  const a=V.get(anchor)||V.get(anchor?.split('>')[0]);open=next;render();const b=a&&V.get(a.key),t=d3.zoomTransform(stage);
+  if(b)sel.call(zoom.transform,d3.zoomIdentity.translate(t.x+(a.x-b.x)*t.k,t.y+(a.y-b.y)*t.k).scale(t.k));
+}
+function light(keys,main,fit){
+  const on=new Set(keys);tree.classList.toggle('dim',on.size>0);
+  for(const v of V.values()){v.el.classList.toggle('lit',on.has(v.key));v.el.classList.toggle('main',v.key===main)}
+  (refit=fit)();
+}
+const spotlight=ids=>{if(open.size)redraw(new Map,null);light(ids,null,ids.length?()=>frame(ids.map(i=>V.get(i))):whole)};
+const trail=key=>key.split('>').map((_,i,a)=>a.slice(0,i+1).join('>'));
+function openLeaf(key){
+  const id=key.split('>').at(-1),seen=key.split('>'),next=new Map;
+  for(const k of trail(key).slice(0,-1))if(open.has(k))next.set(k,open.get(k));
+  next.set(key,(seen.length>1?near(id):N[id].links).filter(l=>!seen.includes(l[0])));
+  redraw(next,key);
+  light([...trail(key),...V.get(key).kids.map(k=>k.key)],key,()=>frameLeaf(key));
+}
+function openPath(id,steps){
+  const next=new Map;let key=id;for(const [,b,w] of steps){next.set(key,[[b,w]]);key+='>'+b}
+  redraw(next,id);const keys=trail(key);
+  light(keys,id,()=>{const vs=keys.map(k=>V.get(k)),w=stage.clientWidth,side=vs[0].side,a=vs[0].x,z=vs.at(-1).x+side*320;
+    const k=Math.min(1,(w-30)/Math.abs(z-a)),r=Math.max(.5,k);fly(r,r>k?a+side*(w/2-15)/r:(a+z)/2,vs[0].y)});
+}
+
+/* typing tests and exams. Best exam score per topic, in this browser only. */
+const PASS=80;let best={};try{best=JSON.parse(localStorage.getItem('grammar-exams'))||{}}catch{}
+const passed=()=>list.filter(n=>best[n.id]>=PASS).length;
+const same=s=>plain(s).replace(/[^a-zа-я0-9]+/g,' ').trim(); // ignores case, stress, ё/е and punctuation
+const leaves=n=>n.kids.length?[...(EXAMS[n.id]?[n.id]:[]),...n.kids.flatMap(leaves)]:[n.id];
+const bare=s=>s.replace(/['\[\]]/g,'');
+const split=q=>{const [,a,w,z]=/^(.*)\{(.+)\}(.*)$/.exec(q[0]);return {a,w,z}};
+let Q=null; // the running test; plain JSON, so a page update can restore it
+function start(id,mode){
+  const n=N[id];let items;
+  if(mode==='exam'){const pool=EXAMS[id]?EXAMS[id]:leaves(n).flatMap(i=>EXAMS[i]);items=d3.shuffle([...pool]).slice(0,EXAMS[id]?5:id==='grammar'?20:10).map(q=>q.split('|'))}
+  else items=d3.range(0,n.ex.length,2).map(i=>[n.ex[i],n.ex[i+1]]);
+  Q={id,mode,items,i:0,ans:[],miss:0,hits:0,ms:0,done:false};
+  if(!V.get(id)?.el.classList.contains('main'))openLeaf(id);
+  ask();
+}
+const KEYS=['йцукенгшщзхъ','фывапролджэ','ячсмитьбюё'];
+function ask(){
+  document.body.classList.add('quiz');
+  const {id,mode,items,i}=Q,n=N[id];if(i>=items.length)return result();
+  const q=items[i],exam=mode==='exam',p=exam&&split(q),title=exam?'Exam':mode==='typing'?'Typing test':'Typing from memory';
+  panel.innerHTML=`<div class="crumb"><button type="button" class="btn" data-id="${id}">Stop and go back</button></div><h2>${title}</h2><p class="sub">${n.en}: ${i+1} of ${items.length}</p><div class="bar"><i style="width:${i/items.length*100}%"></i></div>
+  ${exam?`<p class="ask" translate="no">${ru(p.a)}<span class="gap" aria-label="missing word">&nbsp;</span>${ru(p.z)}</p><p>${q[1]}</p>${q[2]&&`<p class="sub">Hint: ${why(q[2])}</p>`}`
+   :`<p>${q[1]}</p><p class="ask" id="goal" lang="ru" translate="no">${mode==='typing'?ru(q[0]):''}</p>`}
+  <form id="f"><label for="a">${exam?'Type the missing word':mode==='typing'?'Type the Russian sentence. Stress marks are not needed.':'Type the sentence in Russian'}</label>
+  <input id="a" name="a" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><p class="note" id="note" role="status"></p>
+  <button class="btn main-btn" id="next">${exam?(i+1<items.length?'Next question':'Finish exam'):'Check'}</button></form>
+  <details class="keys" ${keysOpen?'open':''}><summary>Russian keyboard</summary>${KEYS.map(k=>`<div>${[...k].map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('')}</div>`).join('')}<div><button type="button" data-k="-">-</button><button type="button" class="wide" data-k=" " aria-label="Space">space</button><button type="button" data-k="back" aria-label="Delete">⌫</button></div></details>`;
+  panel.scrollTop=0;
+  const a=$('a'),f=$('f'),goal=bare(exam?p.w:q[0]);let began=0,was='';
+  a.focus({preventScroll:true});
+  a.oninput=()=>{
+    if(exam)return;began||=performance.now();
+    const v=a.value;if(v.length>was.length)for(let j=was.length;j<v.length;j++)plain(v[j])===plain(goal[j]||'')?Q.hits++:Q.miss++;was=v;
+    if(mode==='typing'){ // colour each letter as it is typed, keeping stress marks on their vowels
+      let j=0;$('goal').innerHTML=q[0].replace(/[\[\]]/g,'').replace(/(.)('?)/g,(_,c,m)=>{const t=v[j++],cls=t===undefined?'':plain(t)===plain(c)?'ok':'no';return `<span class="${cls}">${c}${m&&'\u0301'}</span>`});
+      if(same(v)===same(q[0])){$('note').textContent='Correct. Press Enter for the next one.';$('next').textContent='Next'}else{$('note').textContent='';$('next').textContent='Check'}
+    }
+  };
+  f.onsubmit=e=>{e.preventDefault();
+    if(exam){if(!a.value.trim()){$('note').textContent='Type an answer first. A guess is fine.';return}Q.ans.push(a.value.trim());Q.i++;return ask()}
+    if(Q.shown){Q.shown=false;Q.i++;return ask()}
+    if(!a.value.trim()){$('note').textContent='Start typing the sentence.';return}
+    const right=same(a.value)===same(q[0]);
+    if(mode==='typing'&&!right){$('note').textContent='Not yet. Fix the underlined letters or finish the sentence.';a.focus();return}
+    if(began)Q.ms+=performance.now()-began;Q.ans.push(a.value.trim());
+    if(mode==='typing'){Q.i++;return ask()}
+    Q.shown=true;a.readOnly=true;$('goal').innerHTML=ru(q[0]);$('note').textContent=right?'Correct.':'Not the same. Compare your sentence with the one above.';$('next').textContent='Next';
+  };
+}
+let keysOpen=false;
+panel.addEventListener('toggle',e=>{if(e.target.matches('.keys'))keysOpen=e.target.open},true);
+panel.addEventListener('pointerdown',e=>{if(e.target.dataset.k)e.preventDefault()});
+panel.addEventListener('click',e=>{const k=e.target.dataset.k,a=$('a');if(!k||!a||a.readOnly)return;
+  const x=a.selectionStart,y=a.selectionEnd;k==='back'?a.setRangeText('',x===y?Math.max(0,x-1):x,y,'end'):a.setRangeText(k,x,y,'end');a.dispatchEvent(new Event('input'))});
+const right=(q,a)=>split(q).w.split('/').some(w=>same(w)===same(a));
+const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+function result(){
+  const {id,mode,items,ans}=Q,n=N[id],exam=mode==='exam',ok=items.filter((q,i)=>exam?right(q,ans[i]):same(q[0])===same(ans[i])).length,pc=Math.round(ok/items.length*100);
+  if(exam&&!Q.done){Q.done=true;if(!(best[id]>=pc)){best[id]=pc;try{localStorage.setItem('grammar-exams',JSON.stringify(best))}catch{}}
+    for(const v of V.values())v.el.classList.toggle('passed',best[v.id]>=PASS)}
+  const letters=d3.sum(ans,a=>a.length),speed=Q.ms?Math.round(letters/(Q.ms/60000)):0,acc=Math.round(Q.hits/Math.max(1,Q.hits+Q.miss)*100);
+  panel.innerHTML=`<div class="crumb"><button type="button" class="btn" data-id="${id}">Back to ${n.en}</button></div>
+  <h2>${exam?`${pc}%: ${pc>=PASS?'passed':'not passed yet'}`:mode==='typing'?`${acc}% accurate`:`${ok} of ${items.length} from memory`}</h2>
+  <p>${exam?`${ok} of ${items.length} correct. You need ${PASS}% to pass.`:`${speed} letters per minute.${mode==='memory'?'':' Now try the same sentences with the Russian hidden.'}`}</p>
+  <div class="tests">${mode==='typing'?`<button type="button" class="btn main-btn" data-test="${id}-memory">From memory</button>`:''}<button type="button" class="btn ${exam&&pc<PASS?'main-btn':''}" data-test="${id}-${mode}">Try again</button>${exam?'':`<button type="button" class="btn ${mode==='memory'?'main-btn':''}" data-test="${id}-exam">Take the exam</button>`}</div>
+  ${mode==='typing'?'':`<h3>Your answers</h3>`+items.map((q,i)=>{const p=exam&&split(q),good=exam?right(q,ans[i]):same(q[0])===same(ans[i]);
+    return `<div class="mark"><strong>${good?'Correct':'Wrong'}</strong><div class="ex" style="border:0;padding:0;font-size:19px" translate="no">${exam?`${ru(p.a)}<b>${ru(p.w.split('/')[0])}</b>${ru(p.z)}`:ru(q[0])}</div>${good?'':`<div>You typed: <s>${esc(ans[i])}</s></div>`}<div class="sub" style="margin:0">${q[1]}</div></div>`}).join('')}`;
+  panel.scrollTop=0;
+}
+
+/* notes panel */
+const go=(id,note='')=>`<button type="button" class="go ${N[id].fam}" data-id="${id}"><strong lang="ru" translate="no">${ru(N[id].ru)}</strong> ${N[id].en}${best[id]>=PASS?' ✓':''}${note&&`<small>${why(note)}</small>`}</button>`;
+const ex=a=>a.reduce((h,s,i)=>h+(i%2?`<dd>${s}</dd></dl>`:`<dl class="ex"><dt lang="ru" translate="no">${ru(s)}</dt>`),'');
+const limbs=ids=>ids.map(i=>go(i)).join('');
+function home(){
+  panel.innerHTML=`<h2>Pick a leaf and watch it grow</h2><p>Select any topic to read it with examples. The topics it connects to grow out of it as outlined leaves, each with the reason. Select an outlined leaf to keep going from there. The highlighted letters in each example are the part that changes.</p>
+  <h3>Test yourself</h3><p id="score">${passed()} of ${list.length} exams passed. Every topic has a typing test and an exam. Scores are kept in this browser only.</p><div class="tests"><button type="button" class="btn" data-test="grammar-exam">Final exam: 20 questions</button></div>
+  <h3>Take a sentence apart</h3><p>Select a sentence to light up all the grammar inside it.</p>${SENTENCES.map((s,i)=>`<button type="button" class="go" style="--c:var(--thread)" data-s="${i}"><strong lang="ru" translate="no">${ru(s[1].map(w=>w[0]).join(' '))}</strong><small>${s[0]}</small></button>`).join('')}
+  <h3>Words that change by case</h3>${limbs([...LEFT].reverse())}<h3>Verbs</h3>${limbs(['verbs','aspect','motion'])}<h3>Joining words together</h3>${limbs(['prepositions','sentence'])}<h3>Roots</h3>${limbs(['sounds','spelling'])}`;
+  panel.scrollTop=0;spotlight([]);
+}
+function topic(id,key){
+  const n=N[id],opts=list.filter(t=>t.parent==='grammar').map(l=>`<optgroup label="${l.en}">${list.filter(t=>t!==n&&limbOf(t)===l).map(t=>`<option value="${t.id}">${t.en}</option>`).join('')}</optgroup>`).join('');
+  panel.innerHTML=`<div class="crumb"><button type="button" class="btn" data-home>Start</button>${n.parent?`<button type="button" class="btn" data-id="${n.parent}">Up to ${N[n.parent].en}</button>`:''}${key!==id?`<button type="button" class="btn" data-id="${id}">Show on its own branch</button>`:''}</div>
+  <h2 lang="ru" translate="no">${ru(n.ru)}</h2><p class="sub">${n.en}${best[id]>=PASS?`. Exam passed, best score ${best[id]}%.`:best[id]>=0?`. Best exam score ${best[id]}%.`:''}</p><div class="tests"><button type="button" class="btn" data-test="${id}-typing">Typing test</button><button type="button" class="btn" data-test="${id}-exam">${id==='grammar'?'Final exam':n.parent==='grammar'?'Branch exam':'Exam'}</button></div><p>${why(n.text)}</p>${ex(n.ex)}
+  ${n.table?`<h3>Table</h3><div class="scroll"><table><thead><tr>${n.table[0].map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${n.table.slice(1).map(r=>`<tr>${r.map(c=>`<td>${ru(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
+  ${TRICKY[id]?`<h3>Exceptions and why</h3>${TRICKY[id].map(([f,w])=>`<dl class="ex"><dt lang="ru" translate="no">${ru(f)}</dt><dd>${why(w)}</dd></dl>`).join('')}`:''}
+  ${n.links.length?`<h3>Connected to</h3>${n.links.map(l=>go(...l)).join('')}`:''}
+  ${n.kids.length?`<h3>Growing from this branch</h3>${n.kids.map(k=>go(k.id)).join('')}`:''}
+  ${n.parent?`<h3><label for="to">Find the path to another topic</label></h3><select id="to" name="to"><option value="">Choose a topic</option>${opts}</select><div id="path"></div>`:''}`;
+  panel.scrollTop=0;
+  openLeaf(key);
+  if($('to'))$('to').onchange=e=>{const b=e.target.value;if(!b)return;const r=route(id,b);
+    $('path').innerHTML=r.map(s=>go(s[1],s[2])).join('');openPath(id,r)};
+}
+function sentence(i){
+  const [en,words]=SENTENCES[i],ids=[...new Set(words.flatMap(w=>w[1]))];
+  panel.innerHTML=`<div class="crumb"><button type="button" class="btn" data-home>Start</button></div><h2>${en}</h2><p>Select a word to see which topics shape it.</p>
+  <div class="say" lang="ru" translate="no">${words.map((w,j)=>`<button type="button" data-w="${j}" aria-pressed="false"><span>${ru(w[0])}</span></button>`).join('')}</div><div id="word">${ids.map(t=>go(t)).join('')}</div>`;
+  panel.scrollTop=0;spotlight(ids);
+  panel.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{panel.querySelectorAll('[data-w]').forEach(o=>o.setAttribute('aria-pressed',o===b));
+    const t=words[b.dataset.w][1];$('word').innerHTML=t.map(x=>go(x)).join('');spotlight(t)});
+}
+function search(v){
+  const s=plain(v.trim());if(!s)return show();
+  Q=null;document.body.classList.remove('quiz');
+  const score=n=>plain(n.en).startsWith(s)||plain(n.ru).startsWith(s)?0:plain(n.en+' '+n.ru).includes(s)?1:plain(n.text+' '+n.ex.join(' ')+' '+[n.table||[],TRICKY[n.id]||[]].flat(2).join(' ')).includes(s)?2:9;
+  const hits=list.map(n=>[score(n),n]).filter(h=>h[0]<9).sort((a,b)=>a[0]-b[0]).map(h=>h[1]);
+  const box=document.createElement('p');box.setAttribute('role','status');box.textContent=hits.length?`${hits.length} ${hits.length===1?'topic':'topics'} for “${v.trim()}”`:`Nothing for “${v.trim()}”. Try a shorter word, such as “case” or “книг”.`;
+  panel.innerHTML=`<h2>Search</h2>`+hits.map(n=>go(n.id)).join('');panel.firstChild.after(box);panel.scrollTop=0;
+  spotlight(hits.map(n=>n.id));
+}
+
+/* navigation: the hash names the open topic, so Back works */
+let wanted='';
+function show(){const h=location.hash.slice(1),m=/^sentence-(\d+)$/.exec(h),t=/^(.+)-(typing|memory|exam)$/.exec(h),key=wanted.split('>').at(-1)===h&&V.has(wanted)?wanted:h;wanted='';Q=null;document.body.classList.remove('quiz');N[h]?topic(h,key):t&&N[t[1]]?start(t[1],t[2]):m&&SENTENCES[m[1]-1]?sentence(m[1]-1):home()}
+const visit=(h,key='')=>{wanted=key;$('q').value='';if(location.hash.slice(1)===h)show();else location.hash=h};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-s],[data-home],[data-test],#home');if(!b)return;visit(b.dataset.test||b.dataset.id||(b.dataset.s?`sentence-${+b.dataset.s+1}`:''),b.dataset.key)});
+addEventListener('hashchange',show);
+$('q').oninput=e=>search(e.target.value);
+$('q').onkeydown=e=>{if(e.key==='Enter')panel.querySelector('.go')?.click()};
+$('in').onclick=()=>sel.transition().duration(calm.matches?0:200).call(zoom.scaleBy,1.5);
+$('out').onclick=()=>sel.transition().duration(calm.matches?0:200).call(zoom.scaleBy,1/1.5);
+$('fit').onclick=whole;
+stage.addEventListener('keydown',e=>{const k=stage.__zoom.k,d={ArrowLeft:[90,0],ArrowRight:[-90,0],ArrowUp:[0,90],ArrowDown:[0,-90]}[e.key];
+  if(d)sel.call(zoom.translateBy,d[0]/k,d[1]/k);else if(e.key==='+'||e.key==='=')$('in').click();else if(e.key==='-')$('out').click();else if(e.key==='0')whole();else return;e.preventDefault()});
+stage.addEventListener('focusin',e=>{stage.scrollLeft=stage.scrollTop=0;const v=V.get(e.target.dataset?.key);if(!v||!e.target.matches(':focus-visible'))return;
+  const a=e.target.getBoundingClientRect(),s=stage.getBoundingClientRect();if(a.left<s.left||a.right>s.right||a.top<s.top||a.bottom>s.bottom)sel.call(zoom.translateTo,v.x+v.side*130,v.y)});
+let size='';const stageRO=new ResizeObserver(()=>{const s=stage.clientWidth+'x'+stage.clientHeight;if(s===size)return;size=s;refit()});stageRO.observe(stage);
+addEventListener('claude:export',e=>e.detail.setRows('#tree',list.map(n=>({Topic:plain(n.ru),English:n.en,Notes:why(n.text),Examples:n.ex.map(s=>s.replace(/[\[\]]/g,'').replace(/([а-яё])'/gi,'$1\u0301')).join(' / '),'Exceptions and why':(TRICKY[n.id]||[]).map(t=>bare(t[0])+': '+why(t[1])).join(' / '),'Connected to':n.links.map(l=>N[l[0]].en).join(', ')}))));
+const boot=d=>{render();show();if(d?.Q&&d.h===location.hash&&N[d.Q.id]){Q=d.Q;Q.shown=false;ask();if($('a')){$('a').value=d.v||''}}};
+window.claude?.hot?.snapshot?.(()=>({Q,h:location.hash,v:$('a')?.value}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>
